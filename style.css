@@ -726,3 +726,187 @@ h1 {
 #my-fridge > h2 {
   font-size: 3rem;
 }
+
+/* GENERAL PAGE STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-image: url("backsplash.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+
+.expiring-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* CENTERED INFORMATION BOX */
+
+.expiring-box {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 650px;
+    padding: 45px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* MAIN HEADING */
+
+.expiring-box h1 {
+    font-size: 36px;
+    color: #332b25;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #76695d;
+    font-size: 16px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* SECTION HEADINGS */
+
+.expiring-section h2,
+.expired-section h2 {
+    font-size: 22px;
+    color: #493e34;
+    margin-bottom: 20px;
+}
+
+/* EXPIRING ITEMS */
+
+.expiring-section {
+    margin-bottom: 35px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5px;
+    border-bottom: 1px solid #d6c9b6;
+    color: #493e34;
+    font-size: 16px;
+}
+
+.expiration {
+    color: #9a7659;
+    font-size: 14px;
+}
+
+/* EXPIRED ITEMS */
+
+.expired-section {
+    background-color: #FFF2B2;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.expired-item p {
+    color: #8b493c;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.evidence {
+    display: block;
+    color: #76695d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* BACK TO MAIN LINK */
+
+.back-link {
+    display: inline-block;
+    color: #493e34;
+    text-decoration: none;
+    font-size: 15px;
+    margin-top: 5px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #9a7659;
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .expiring-box {
+        padding: 30px 20px;
+    }
+
+    .expiring-box h1 {
+        font-size: 29px;
+    }
+
+    .item {
+        font-size: 14px;
+        gap: 12px;
+    }
+
+    .expiration {
+        font-size: 12px;
+    }
+}
+
+/* Make all Expiring Soon text black */
+
+.expiring-box,
+.expiring-box h1,
+.expiring-box h2,
+.expiring-box p,
+.expiring-box span,
+.expiring-box a {
+    color: #000000;
+}
+
+/* Background for Expiring Soon page */
+
+body.expiring-page {
+    background-image: url("images/backsplash.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* MAKE NAVIGATION LINKS BLACK */
+nav a {
+  color: #000;
+}
+
+/* KEEP ITEMS EXPIRING SOON WHITE */
+.expiring-section a {
+  color: white;
+}
+/* MAKE GET STARTED AND PLAN A MEAL BLACK */
+#hero a,
+#meal-planning a {
+  color: #000;
+}

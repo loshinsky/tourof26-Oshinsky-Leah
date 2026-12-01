@@ -1,6 +1,11 @@
 
 /* === GENERAL PAGE STYLING === */
-
+@font-face {
+  font-family: 'Recoleta';
+  src: url('./fonts/recoleta.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
 *,
 *::before,
 *::after {
@@ -12,6 +17,17 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0;
+}
+
+/* === GEORGIA HEADINGS === */
+
+.planner-header h1,
+.planner-intro h2,
+.planner-inventory h2,
+.weekly-planner h2,
+.day-card h3 {
+  font-family: 'Recoleta', serif !important;
+  font-weight: 400;
 }
 
 .page {
@@ -219,4 +235,116 @@ body {
 .planner-box,
 .day-card {
   background-color: #fff;
+}
+/* === MAIN HEADLINE SIZES === */
+
+.planner-header h1 {
+  font-size: 3.5rem;
+  line-height: 1.15;
+}
+
+.planner-intro h2 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+}
+/* === TOP HEADER BOX === */
+
+.planner-top-box {
+background: rgba(255, 255, 255, 0.45);
+  padding: 1.5rem 2.5rem;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  backdrop-filter: blur(5px);
+}
+
+/* HEADER */
+
+.planner-header {
+  margin-bottom: 1.25rem;
+}
+
+.planner-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+/* NAVIGATION */
+
+.planner-header nav {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+/* PAGE INTRO */
+
+.planner-intro {
+  margin: 1.25rem 0 0;
+}
+
+.planner-intro h2 {
+  font-size: 2.8rem;
+  line-height: 1.15;
+  margin: 0 0 0.4rem;
+}
+
+.planner-intro p {
+  margin: 0;
+}
+
+/* CENTER TOP SECTION ONLY */
+.planner-top-box {
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.45) 55%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  padding: 1.5rem 2.5rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  box-shadow: none;
+  backdrop-filter: blur(2px);
+}
+}
+
+.planner-header nav {
+  justify-content: center;
+}
+
+.planner-intro p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* KEEP WEEKLY MEAL PLAN LEFT-ALIGNED */
+.weekly-planner {
+  text-align: left;
+}
+/* MAKE WEEKLY CALENDAR TEXT MORE VISIBLE */
+.weekly-planner h2 {
+  color: #222;
+  font-size: 2.5rem;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.weekly-planner > p {
+  color: #222;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+.planner-header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 2rem;
+}
+.planner-header nav a {
+  color: #000;
 }
