@@ -141,12 +141,18 @@ h1, h2, h3, h4 {
 
 /* Individual recipe card */
 .meal-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-background);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+   display: flex;
+   flex-direction: column;
+   background-color: var(--color-background);
+   border-radius: 12px;
+   overflow: hidden;
+   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meal-card:hover {
+   transform: translateY(-8px);
+   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* Food image */
@@ -659,9 +665,15 @@ img {
 /* GREEN FRIDGE + PANTRY BUTTONS */
 .fridge-buttons button,
 .pantry-card button {
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
+   background-color: var(--color-primary);
+   color: white;
+   border: none;
+   transition: background-color 0.3s ease;
+}
+
+.fridge-buttons button:hover,
+.pantry-card button:hover {
+   background-color: #1d5037;
 }
 
 /* KEEP FRIDGE + PANTRY TEXT BLACK */
@@ -909,4 +921,60 @@ nav a {
 #hero a,
 #meal-planning a {
   color: #000;
+}
+/* === PAGE INTRO ANIMATION === */
+
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(15px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* Main title */
+.page > h1 {
+   animation: fadeIn 1.4s ease-out both;
+}
+
+/* Banner image */
+.page > img {
+   animation: fadeIn 1.8s ease-out 0.4s both;
+}
+/* === HERO TEXT SEQUENCE ANIMATION === */
+
+@keyframes heroReveal {
+   from {
+      opacity: 0;
+      transform: translateY(15px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+#hero h2 {
+   opacity: 0;
+   animation: heroReveal 1.2s ease-out 0.3s forwards;
+}
+
+#hero p:nth-of-type(1) {
+   opacity: 0;
+   animation: heroReveal 1.2s ease-out 0.9s forwards;
+}
+
+#hero p:nth-of-type(2) {
+   opacity: 0;
+   animation: heroReveal 1.2s ease-out 1.5s forwards;
+}
+
+#hero a {
+   opacity: 0;
+   animation: heroReveal 1.2s ease-out 2.1s forwards;
 }
