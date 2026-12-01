@@ -73,3 +73,13 @@ A cold start takes **1–3 minutes**. Here's why:
 * **Your work is saved automatically.** Even if the Codespace stops, the files are stored on GitHub. You won't lose anything.  
 * **You get a fixed number of free hours per month** through the GitHub Student Developer Pack. A cold start uses some of those hours just booting up, so it's worth keeping one Codespace alive while you're actively working.  
 * **If you need to work offline,** you can always install VS Code and Git locally instead but it does take some set up — Codespaces is a convenience, not a requirement.
+
+## Visual Interest on the Expiring Soon Page
+
+I added visual interest to the Expiring Soon page by improving the spacing and layout to make the content feel more organized and easier to read. I used a shorter, semi-transparent content box to keep the design from feeling too heavy, centered the text for a cleaner appearance. These changes help establish visual hierarchy while keeping the page consistent with the overall website design.
+
+## Animations
+
+1. **Button hover transition** — Added a quick color transition to the fridge and pantry buttons to give users visual feedback when they hover over them.
+2. **Recipe card hover effect** — Added a transform that slightly lifts meal cards when hovered over, making them feel interactive and inviting users to explore them.
+3. **Hero text reveal** — Used CSS `@keyframes` to make the hero heading, supporting text, and Get Started link appear one line at a time, creating a more engaging introduction to the website.
