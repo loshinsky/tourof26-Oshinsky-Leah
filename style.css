@@ -1,4 +1,11 @@
 
+/* === FONTS === */
+@font-face {
+  font-family: 'Recoleta';
+  src: url('./fonts/recoleta.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
 
 :root {
   /* Colors */
@@ -15,27 +22,25 @@
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-base: 1rem;
---space-large: 1.5rem;
---space-xl: 2rem;
+  --space-xl: 2rem;
   --space-small: 10px;
   --space-medium: 20px;
+  --space-large: 40px;
   --space-big: 40px;
   --space-item: 3px;
 
   /* Fonts */
-  --font-heading: "Poppins", sans-serif;
   --font-body: Arial, sans-serif;
+  --font-heading: 'Recoleta', serif;
 }
 
+/* Body and headings */
+body {
+  font-family: var(--font-body);
+}
 
-  /* Spacing */
-  --space-small: 10px;
-  --space-medium: 20px;
-  --space-large: 40px;
-
-  /* Fonts */
-  --font-heading: "Poppins", sans-serif;
-  --font-body: Arial, sans-serif;
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
 }
 
 /* === RESET === */
@@ -61,8 +66,10 @@
   white-space: nowrap;
   text-align: center;
 }
+
 #hero {
   text-align: center;
+  background-color: #ffd556;
 }
 
 /* Banner image */
@@ -95,7 +102,8 @@
 }
 
 #my-fridge > h2 {
-  margin-bottom: var(--space-base);
+  text-align: center;
+  margin-bottom: 0;
 }
 
 /* Flexbox lines up Fridge, Pantry, and Leftovers in one row. */
@@ -142,7 +150,6 @@
 }
 
 /* Food image */
-
 .meal-card img {
   width: 100%;
   height: 320px;
@@ -222,7 +229,6 @@ img {
   max-width: 100%;
 }
 
-
 /* === TABLET + MOBILE === */
 @media (max-width: 800px) {
 
@@ -268,9 +274,6 @@ img {
   }
 }
 
-
-
-
 /* === FRIDGE + PANTRY LAYOUT === */
 
 .fridge-pantry {
@@ -294,7 +297,6 @@ img {
 .pantry-card {
   padding-top: 0;
 }
-
 
 /* === FRIDGE BACKGROUND === */
 
@@ -340,7 +342,6 @@ img {
 }
 
 /* Food images */
-
 .fridge-items img {
   width: 100%;
   height: 75%;
@@ -355,8 +356,8 @@ img {
   object-fit: contain;
   transform: scale(1.5);
 }
-/* Food labels */
 
+/* Food labels */
 .fridge-items span {
   font-size: 0.85rem;
   font-weight: 600;
@@ -374,6 +375,7 @@ img {
   left: 50%;
   top: 7%;
 }
+
 /* MILK IMAGE SIZE */
 .fridge-items li:nth-child(1) img {
   width: 100px;
@@ -381,6 +383,7 @@ img {
   max-width: none;
   flex-shrink: 0;
 }
+
 .fridge-items li:nth-child(2) img {
   width: 100px;
   height: 85px;
@@ -476,6 +479,7 @@ img {
   align-items: center;
   gap: 10px;
 }
+
 /* === EXPIRING SOON SECTION === */
 .expiring-section {
   text-align: center;
@@ -486,19 +490,20 @@ img {
   margin-bottom: 0.25rem;
   text-align: center;
 }
+
 /* === FRIDGE + PANTRY ALIGNMENT === */
 .fridge-pantry {
   display: flex;
   flex-direction: row;
-  align-items: flex-start; /* This ensures the pantry stays aligned at the top with the fridge */
+  align-items: flex-start;
   gap: var(--space-xl);
 }
 
 /* === EXPIRING SOON SPACING & CENTERING === */
 .expiring-section {
   text-align: left;
-  margin-top: var(--space-base);       /* Adds room above it */
-  margin-bottom: var(--space-xl);    /* Adds room below it so it doesn't touch the edge of the box */
+  margin-top: 0;
+  margin-bottom: var(--space-xl);
 }
 
 .expiring-section h3 {
@@ -506,7 +511,6 @@ img {
 }
 
 /* PANTRY VISUAL */
-
 .pantry-visual {
   position: relative;
   width: 100%;
@@ -599,6 +603,7 @@ img {
   height: 45%;
   gap: 0;
 }
+
 /* FIX SALT + PEPPER LABEL SPACING */
 .pantry-items li:nth-child(6) img {
   height: 60%;
@@ -612,14 +617,15 @@ img {
   transform: none;
   line-height: 0;
 }
+
 /* FIX SALT + PEPPER LABEL SPACING */
 .pantry-items li:nth-child(6) img {
   height: 60%;
   flex: 0 0 60%;
   transform: none;
-} 
+}
 
-/* FIX SALT + PEPPER LABEL SPACING */
+/* FIX OLIVE OIL LABEL SPACING */
 .pantry-items li:nth-child(3) img {
   height: 60%;
   flex: 0 0 60%;
@@ -628,7 +634,7 @@ img {
 
 .pantry-items li:nth-child(3) span {
   position: static;
-  margin: ;
+  margin: 0;
   transform: none;
   line-height: 0;
 }
@@ -639,15 +645,17 @@ img {
   width: fit-content;
   margin: 10px auto 0 !important;
 }
+
 /* EXPIRING SOON TEXT + LINK */
 .expiring-section,
 .expiring-section a {
   color: white;
-
 }
+
 #my-fridge > h2 {
   text-align: center;
 }
+
 /* GREEN FRIDGE + PANTRY BUTTONS */
 .fridge-buttons button,
 .pantry-card button {
@@ -662,15 +670,18 @@ img {
 .pantry-items span {
   color: black;
 }
+
 /* KEEP LEFTOVERS HEADING BLACK */
 .leftovers-shelf h4 {
   color: black;
 }
+
 .expiring-section ul {
   list-style-position: inside;
   text-align: center;
   padding: 0;
 }
+
 .expiring-section p {
   text-align: center;
 }
@@ -679,6 +690,7 @@ footer nav h2 {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
 /* FIX FOOTER ALIGNMENT */
 footer {
   grid-column: 1 / -1;
@@ -704,4 +716,13 @@ footer .nav-links {
   display: flex;
   flex-wrap: nowrap;
   gap: 1rem;
+}
+
+/* === HEADING SIZES === */
+
+h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+}
+#my-fridge > h2 {
+  font-size: 3rem;
 }

@@ -197,3 +197,26 @@ footer {
   }
 
 }
+
+/* === KITCHEN BACKSPLASH BACKGROUND === */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-image: url("./images/backsplash.jpeg");
+  background-repeat: repeat;
+  background-position: top left;
+  background-size: 1000px auto;
+}
+
+.page {
+  background: transparent;
+}
+
+.planner-box,
+.day-card {
+  background-color: #fff;
+}
