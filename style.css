@@ -222,7 +222,6 @@ nav {
 
 /* === SECTION BORDERS === */
 footer,
-#hero,
 #my-fridge,
 #meal-suggestions,
 #meal-planning {
@@ -230,6 +229,10 @@ footer,
   padding: 1rem;
 }
 
+#hero {
+  border: none;
+  padding: 1rem;
+}
 /* General image sizing */
 img {
   max-width: 100%;
@@ -668,7 +671,7 @@ img {
    background-color: var(--color-primary);
    color: white;
    border: none;
-   transition: background-color 0.3s ease;
+transition: background-color 0.01s ease;
 }
 
 .fridge-buttons button:hover,
@@ -827,7 +830,7 @@ body {
 /* EXPIRED ITEMS */
 
 .expired-section {
-    background-color: #FFF2B2;
+    background-color: #ffd556;
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 30px;
