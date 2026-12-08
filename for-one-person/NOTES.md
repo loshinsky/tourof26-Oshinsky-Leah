@@ -1,0 +1,2 @@
+What did the AI get wrong about your person? Ai got the age wrong, it made my person look 25+ rather than 20. Additionally the dancers leggs didn't have tights initially. 
+Which step in our semester process did the AI do worst? Why? the image - I wanted the image nit to have sunlight but rather a spotlight. it took 10+ tries to get it to understand that I didn't want any light streeming in from the winbdows stilll there are cracks where sunlight streams in in one of my images. 
