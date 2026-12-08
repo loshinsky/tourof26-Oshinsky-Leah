@@ -1,0 +1,515 @@
+/* Palette & Accessible Tokens (WCAG AA+ Contrast) */
+:root {
+  --pink-soft: #f9e4ea;      /* Pastel pink background */
+  --pink-accent: #f3cdd8;    /* Subtle card/border blush */
+  --gold: #c9a24b;           /* Brushed gold accent */
+  --gold-dark: #8c6b21;      /* High-contrast gold for text/borders */
+  --grey-light: #f4f3f5;     /* Soft studio grey */
+  --grey-mid: #4a484d;       /* Charcoal secondary text */
+  --black: #161517;          /* Rich ink black (15.8:1 on pastel pink) */
+  --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: var(--black);
+  background-color: var(--white);
+  line-height: 1.65;
+}
+
+/* Interactive Image Frame */
+.image-frame {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  background-color: var(--grey-light);
+  box-shadow: 0 12px 28px rgba(22, 21, 23, 0.12);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.image-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(201, 162, 75, 0.25);
+}
+
+.image-frame img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Accessibility: Skip Link & High-Visibility Focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--black);
+  color: var(--pink-soft);
+  padding: 0.75rem 1.25rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.card:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+/* Layout Utilities */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-pad {
+  padding: 4.5rem 0;
+}
+
+.eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-dark);
+  margin: 0 0 0.5rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-top: 0;
+  color: var(--black);
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Header (Flexbox + Animated Nav Underline) */
+.site-header {
+  background-color: var(--black);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  color: var(--pink-soft);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.logo:hover {
+  color: var(--gold);
+  letter-spacing: 0.22em;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav-list a {
+  position: relative;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding-bottom: 0.25rem;
+  transition: color 0.25s ease;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-list a:hover {
+  color: var(--pink-soft);
+}
+
+.nav-list a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Interactive Buttons with Gold Sheen */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  background-color: var(--black);
+  color: var(--pink-soft);
+  border: 2px solid var(--gold);
+  padding: 0.85rem 1.75rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold);
+  color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 162, 75, 0.35);
+}
+
+.btn-primary:hover::before {
+  left: 140%;
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Entrance & Ambient Keyframe Animations (Slow "Voilà" Rise) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePoise {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.65s;
+}
+
+/* Hero Section (CSS Grid) */
+.hero {
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--grey-light) 100%);
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--pink-accent);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--grey-mid);
+  margin-bottom: 1.75rem;
+  max-width: 52ch;
+}
+
+.hero-media .image-frame {
+  animation: gentlePoise 6s ease-in-out infinite;
+}
+
+/* About Section (CSS Grid) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+/* Adaptive Vision Section (Interactive 3-Column CSS Grid) */
+.vision {
+  background-color: var(--grey-light);
+}
+
+.section-header {
+  max-width: 650px;
+  margin-bottom: 2.75rem;
+}
+
+.section-intro {
+  font-size: 1.1rem;
+  color: var(--grey-mid);
+  margin: 0;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--pink-accent);
+  border-top: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 6px 18px rgba(22, 21, 23, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(22, 21, 23, 0.12);
+  border-color: var(--gold);
+  background-color: #fffbfc;
+}
+
+.card-num {
+  display: inline-block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--black);
+  background-color: var(--pink-soft);
+  border: 1px solid var(--gold);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .card-num,
+.card:focus-within .card-num {
+  background-color: var(--gold);
+  transform: scale(1.08);
+}
+
+/* Inspiration Banner */
+.inspiration {
+  background-color: var(--black);
+  color: var(--pink-soft);
+  padding: 4rem 0;
+  text-align: center;
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+}
+
+.inspiration blockquote {
+  margin: 0 auto;
+  max-width: 760px;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-style: italic;
+  line-height: 1.5;
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.inspiration:hover blockquote {
+  transform: scale(1.015);
+  color: var(--white);
+}
+
+/* Connect Section (CSS Grid + Interactive Form) */
+.connect {
+  background-color: var(--pink-soft);
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-form {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(22, 21, 23, 0.08);
+  transition: box-shadow 0.35s ease;
+}
+
+.contact-form:focus-within {
+  box-shadow: 0 14px 34px rgba(201, 162, 75, 0.25);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--black);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--black);
+  background-color: var(--grey-light);
+  border: 1.5px solid var(--grey-mid);
+  border-radius: 8px;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--gold-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background-color: var(--white);
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 4px rgba(201, 162, 75, 0.2);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--black);
+  color: var(--grey-light);
+  text-align: center;
+  padding: 1.75rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile Responsive Media Query */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nav-list {
+    gap: 1.15rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .vision-grid,
+  .connect-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .section-pad,
+  .hero {
+    padding: 3rem 0;
+  }
+}
